@@ -42,9 +42,14 @@
       <p class="lead hero__sub" data-reveal data-delay="2">
         En 15 minutos sabrás cómo está tu área comercial y en 48 horas te enviaremos un informe de diagnosis con tu puntuación, tus oportunidades y las prioridades. Para una mayor privacidad, las preguntas con datos económicos se responden por rangos y son confidenciales.
       </p>
-      <div class="hero__actions" data-reveal data-delay="3">
+      <div class="diagcta" data-reveal data-delay="3">
         <a href="cuestionario.html" class="btn btn--primary btn--lg">Empezar el autodiagnóstico
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <span class="diagcta__cap">Contestar el cuestionario online</span>
+        <button type="button" class="btn btn--ghost diagcta__call" data-open-call>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+          Prefiero que me llamen</button>
+        <p class="diagcta__note">¿Prefieres hablarlo? Un auditor te llama cuando te venga bien y hacéis el diagnóstico juntos por teléfono. Mismo informe, mismas condiciones.</p>
       </div>
     </div>
   </header>
@@ -78,7 +83,7 @@
         <h2 class="title">Tres pasos. Cero compromiso.</h2>
       </div>
       <div class="cards cols-3">
-        <div class="card" data-reveal><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H5.2L4 17.2zM8 9h8M8 13h5"/></svg></div><h3>1. Respondes</h3><p>41 preguntas cerradas, 15 minutos, desde tu oficina. Los datos sensibles van por rangos.</p></div>
+        <div class="card" data-reveal><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H5.2L4 17.2zM8 9h8M8 13h5"/></svg></div><h3>1. Respondes</h3><p>41 preguntas cerradas, 15 minutos, desde tu oficina… o por teléfono con un auditor, si lo prefieres. Los datos sensibles van por rangos.</p></div>
         <div class="card" data-reveal data-delay="1"><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16M8 16v-5M12 16V8M16 16v-7"/></svg></div><h3>2. Recibes tu informe</h3><p>En 48 horas: tu puntuación por área, tus oportunidades y las prioridades.</p></div>
         <div class="card" data-reveal data-delay="2"><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg></div><h3>3. Lo vemos juntos</h3><p>Una reunión de 30 minutos, cara a cara. Sin humo: qué harías tú primero y qué ganarías.</p></div>
       </div>
@@ -108,6 +113,58 @@
     </div>
   </footer>
 
+  <!-- Modal "Prefiero que me llamen" -->
+  <div class="callmodal" id="callmodal" hidden>
+    <div class="callmodal__box" role="dialog" aria-modal="true" aria-labelledby="callmodal-t">
+      <button type="button" class="callmodal__x" data-close-call aria-label="Cerrar">✕</button>
+      <div id="call-form-wrap">
+        <h3 id="callmodal-t">Prefiero que me llamen</h3>
+        <p class="callmodal__lead">Déjanos tu nombre, empresa y teléfono, e indica cuándo te va mejor. Un auditor te llamará en menos de 24 h laborables para hacerte la entrevista (unos 20 minutos). El informe y la reunión posterior son igual de gratuitos.</p>
+        <form id="call-form" novalidate>
+          <div class="field"><label for="c-nombre">Nombre</label><input id="c-nombre" name="nombre" type="text" autocomplete="name" required /><span class="err"></span></div>
+          <div class="field"><label for="c-empresa">Empresa</label><input id="c-empresa" name="empresa" type="text" autocomplete="organization" required /><span class="err"></span></div>
+          <div class="field"><label for="c-tel">Teléfono</label><input id="c-tel" name="telefono" type="tel" autocomplete="tel" required /><span class="err"></span></div>
+          <div class="field"><label for="c-cuando">¿Cuándo te va mejor? <small>(opcional)</small></label><input id="c-cuando" name="cuando" type="text" placeholder="Ej. mañanas, a partir de las 16 h…" /></div>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+          <div class="form-msg" id="call-msg"></div>
+          <button type="submit" class="btn btn--primary btn--block">Quiero que me llaméis</button>
+        </form>
+      </div>
+      <div id="call-done" hidden>
+        <h3>¡Hecho!</h3>
+        <p class="callmodal__lead">Un auditor te llamará en menos de 24 h laborables. Gracias.</p>
+        <button type="button" class="btn btn--primary" data-close-call>Cerrar</button>
+      </div>
+    </div>
+  </div>
+
   <script src="js/main.js"></script>
+  <script>
+  (function () {
+    const m = document.getElementById('callmodal');
+    const f = document.getElementById('call-form');
+    const msg = document.getElementById('call-msg');
+    const open = () => { m.hidden = false; document.body.style.overflow = 'hidden'; setTimeout(() => document.getElementById('c-nombre').focus(), 50); };
+    const close = () => { m.hidden = true; document.body.style.overflow = ''; };
+    document.querySelectorAll('[data-open-call]').forEach((b) => b.addEventListener('click', open));
+    m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('[data-close-call]')) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !m.hidden) close(); });
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      f.querySelectorAll('.field').forEach((fl) => fl.classList.remove('invalid'));
+      msg.textContent = ''; msg.className = 'form-msg';
+      const btn = f.querySelector('button[type=submit]');
+      btn.disabled = true; btn.textContent = 'Enviando…';
+      try {
+        const r = await fetch('/api/llamada', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(f))) });
+        const out = await r.json();
+        if (r.ok && out.ok) { document.getElementById('call-form-wrap').hidden = true; document.getElementById('call-done').hidden = false; return; }
+        for (const [k, v] of Object.entries(out.errors || {})) { const i = f.querySelector(`[name="${k}"]`); if (i) { const fl = i.closest('.field'); fl.classList.add('invalid'); fl.querySelector('.err').textContent = v; } }
+        msg.textContent = out.message || 'No se pudo enviar.'; msg.className = 'form-msg bad';
+      } catch { msg.textContent = 'No se pudo enviar. Revisa tu conexión.'; msg.className = 'form-msg bad'; }
+      btn.disabled = false; btn.textContent = 'Quiero que me llaméis';
+    });
+  })();
+  </script>
 </body>
 </html>

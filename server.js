@@ -151,8 +151,8 @@ async function sendLeadEmail(lead) {
   try {
     await resendSend({
       to: RESEND_TO,
-      reply_to: lead.email,
-      subject: `Nuevo lead web: ${lead.nombre}${lead.empresa ? ' · ' + lead.empresa : ''}`,
+      ...(lead.email ? { reply_to: lead.email } : {}),
+      subject: `${lead.servicio === 'Diagnóstico por teléfono' ? 'Quiere que le llamen' : 'Nuevo lead web'}: ${lead.nombre}${lead.empresa ? ' · ' + lead.empresa : ''}`,
       html: ownerEmailHtml(lead),
     });
   } catch (err) { console.warn('Aviso interno no enviado:', err.message); }
@@ -449,6 +449,15 @@ const contactSchema = z.object({
   website: z.string().max(200).optional(), // honeypot
 });
 
+/* Petición de llamada ("Prefiero que me llamen") desde el diagnóstico */
+const llamadaSchema = z.object({
+  nombre: z.string().trim().min(2, 'Dinos cómo te llamas.').max(80),
+  empresa: z.string().trim().min(2, 'Indica tu empresa.').max(100),
+  telefono: z.string().trim().min(6, 'Introduce un teléfono válido.').max(30),
+  cuando: z.string().trim().max(120).optional().or(z.literal('')),
+  website: z.string().max(200).optional(), // honeypot
+});
+
 /* ---------- API pública ---------- */
 app.get('/api/health', (_req, res) => res.json({ ok: true, time: new Date().toISOString() }));
 
@@ -496,6 +505,27 @@ app.post('/api/contact', rateLimit, async (req, res) => {
     await sendLeadEmail(lead);
     return res.status(201).json({ ok: true, message: 'Mensaje recibido. Te respondemos en breve.' });
   }
+});
+
+app.post('/api/llamada', rateLimit, async (req, res) => {
+  const parsed = llamadaSchema.safeParse(req.body || {});
+  if (parsed.success && parsed.data.website) return res.status(201).json({ ok: true }); // bot
+  if (!parsed.success) {
+    const errors = {};
+    for (const issue of parsed.error.issues) { const k = issue.path[0]; if (k && !errors[k]) errors[k] = issue.message; }
+    return res.status(422).json({ ok: false, message: 'Revisa los campos marcados.', errors });
+  }
+  const d = parsed.data;
+  const lead = {
+    id: crypto.randomUUID(),
+    nombre: d.nombre, empresa: d.empresa, email: '', telefono: d.telefono, ciudad: '',
+    servicio: 'Diagnóstico por teléfono',
+    mensaje: `Quiere hacer el diagnóstico comercial por teléfono con un auditor.\nCuándo le va mejor: ${d.cuando || 'no indicado'}`,
+    receivedAt: new Date().toISOString(), leido: false,
+  };
+  try { await addLead(lead); } catch (err) { console.warn('Guardando llamada:', err.message); }
+  await sendLeadEmail(lead); // esperado: en serverless no puede quedar en segundo plano
+  res.status(201).json({ ok: true, message: '¡Hecho! Un auditor te llamará en menos de 24 h laborables.' });
 });
 
 /* ---------- API admin ---------- */
