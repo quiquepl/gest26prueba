@@ -535,22 +535,16 @@ textarea.q-input { resize: vertical; min-height: 84px; }
 .diaghero .hero__actions { justify-content: center; margin-bottom: 0; }
 .btn--lg { padding: 15px 28px; font-size: 1.02rem; }
 
+/* Home, bloque "Descubre en 15 minutos": opción telefónica bajo el botón */
+.diagpromo__call { display: block; margin-top: 12px; font-size: .9rem; color: #c2d4ea; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(194,212,234,.45); }
+.diagpromo__call:hover { color: #fff; }
+
 /* CTA del diagnóstico: botón grande arriba, "Prefiero que me llamen" debajo más pequeño, nota al final */
 .diagcta { display: flex; flex-direction: column; align-items: center; }
 .diagcta__cap { margin-top: 7px; font-size: .8rem; color: rgba(255,255,255,.62); }
 .diagcta__call { margin-top: 14px; padding: 9px 18px; font-size: .88rem; gap: 9px; }
 .diagcta__call svg { width: 16px; height: 16px; }
 .diagcta__note { margin: 10px auto 0; max-width: 480px; font-size: .82rem; line-height: 1.5; color: rgba(255,255,255,.7); text-align: center; }
-
-/* Modal "Prefiero que me llamen" */
-.callmodal { position: fixed; inset: 0; z-index: 200; background: rgba(8,20,40,.55); backdrop-filter: blur(4px); display: grid; place-items: center; padding: 18px; }
-.callmodal[hidden] { display: none; }
-.callmodal__box { position: relative; width: 100%; max-width: 460px; max-height: calc(100vh - 36px); overflow-y: auto; background: #fff; border-radius: var(--r-lg); padding: 28px 26px 24px; box-shadow: var(--shadow-lg); color: var(--ink); text-align: left; }
-.callmodal__box h3 { font-size: 1.35rem; margin-bottom: 8px; }
-.callmodal__lead { color: var(--ink-soft); font-size: .93rem; line-height: 1.55; margin-bottom: 18px; }
-.callmodal__x { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--ink-faint); cursor: pointer; }
-.callmodal .field { margin-bottom: 12px; }
-.callmodal .field small { color: var(--ink-faint); font-weight: 400; }
 
 @media (max-width: 720px) {
   .clients__grid { grid-template-columns: 1fr; max-width: 320px; }
@@ -624,13 +618,6 @@ textarea.w-input { resize: vertical; min-height: 110px; }
    v11 — Móvil más limpio y profesional (sin cambiar contenido)
    ===================================================== */
 @media (max-width: 720px) {
-  /* Hero de la home: menos huecos entre bloques */
-  .hero--center .hero__inner { gap: 0; }
-  .hero--center .hero__badge { margin-bottom: 22px; }
-  .hero--center .display { margin-bottom: 16px; }
-  .hero--center .hero__sub { margin-bottom: 26px; }
-  .hero--center .hero__actions { gap: 12px; margin-bottom: 0; }
-
   /* Tarjetas (servicios, problemas, principios): filas compactas icono + texto */
   .cards, .feature4 { grid-template-columns: 1fr !important; gap: 12px !important; }
   .cards .card, .probcard, .feat {
